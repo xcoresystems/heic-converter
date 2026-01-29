@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>HEIC-Converter</Name>
+  <Repository>xcoresystems/heic-converter:latest</Repository>
+  <Registry>https://hub.docker.com/r/xcoresystems/heic-converter/</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://forums.unraid.net</Support>
+  <Overview>
+Automatischer HEIC → JPEG Converter
+- Überwacht rekursiv ein Netzlaufwerk (TrueNAS / SMB)
+- Konvertiert HEIC zu JPEG
+- Übernimmt EXIF Metadaten
+- Verschiebt Originale nach ./heic-original
+  </Overview>
+  <Category>Media:Photos</Category>
+  <WebUI></WebUI>
+  <TemplateURL></TemplateURL>
+  <Icon>https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/photo.png</Icon>
+
+  <!-- Volume Mapping -->
+  <Config>
+    <Type>Path</Type>
+    <Name>Fotos / Watch Directory</Name>
+    <Target>/watch</Target>
+    <Default>/mnt/disks/truenas_photos</Default>
+    <Mode>rw</Mode>
+    <Description>TrueNAS / SMB Share (rekursiv überwacht)</Description>
+  </Config>
+
+  <!-- Environment Variables -->
+  <Config>
+    <Type>Variable</Type>
+    <Name>JPEG Qualität</Name>
+    <Target>JPEG_QUALITY</Target>
+    <Default>90</Default>
+    <Description>JPEG Qualität (1–100)</Description>
+  </Config>
+
+  <Config>
+    <Type>Variable</Type>
+    <Name>Threads</Name>
+    <Target>THREADS</Target>
+    <Default>4</Default>
+    <Description>Anzahl paralleler Konvertierungen</Description>
+  </Config>
+
+  <Config>
+    <Type>Variable</Type>
+    <Name>Scan Intervall</Name>
+    <Target>SCAN_INTERVAL</Target>
+    <Default>30</Default>
+    <Description>Scan-Intervall in Sekunden (SMB-safe)</Description>
+  </Config>
+
+  <Config>
+    <Type>Variable</Type>
+    <Name>Watch Dir (intern)</Name>
+    <Target>WATCH_DIR</Target>
+    <Default>/watch</Default>
+    <Description>Container-interner Pfad (nicht ändern)</Description>
+  </Config>
+
+  <!-- Advanced -->
+  <ExtraParams>--restart unless-stopped</ExtraParams>
+</Container>
